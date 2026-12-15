@@ -26,9 +26,6 @@ See [`store/STORE_LISTING.md`](store/STORE_LISTING.md) for listing copy, screens
 ```bash
 ./scripts/package.sh   # → dist/hearth-5.1.0.zip
 ```
-
-Host [`privacy.html`](privacy.html) on a public HTTPS URL for the store’s privacy policy field. [`terms.html`](terms.html) and the [MIT LICENSE](LICENSE) ship with the extension and are linked from the popup footer.
-
 ## Limits
 
 - **Theme inside artifacts:** Full (default) swaps neutral backgrounds and text; Gentle only colours artifacts with no colours of their own; Off shows true colours.
