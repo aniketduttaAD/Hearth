@@ -1,0 +1,82 @@
+/* Surfaces and shape. Colours come from themes.js. Selectors were read from claude.ai in December 2026. */
+
+/* The wallpaper canvas sits between the root background and the app. */
+html[data-cwu] { background-color: var(--cwu-page) !important; }
+html[data-cwu] body { background: transparent !important; }
+#cwu-wall { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; background: center / cover no-repeat; }
+html[data-cwu-wall] .dframe-content { background-color: transparent !important; }
+html[data-cwu-wall] :is(.bg-ground, .bg-surface-3) { background-color: color-mix(in srgb, var(--cwu-page) 62%, transparent) !important; }
+html[data-cwu] .dframe-sidebar { background-color: var(--cwu-side) !important; }
+html[data-cwu] .dframe-sidebar-body { background-color: transparent !important; }
+html[data-cwu-wall] .dframe-sidebar { background-color: color-mix(in srgb, var(--cwu-side) 68%, transparent) !important; }
+
+html[data-cwu] ::selection { background: color-mix(in srgb, var(--cwu-accent) 30%, transparent); }
+html[data-cwu] * { scrollbar-color: color-mix(in srgb, var(--cwu-text) 22%, transparent) transparent; }
+
+/* Sidebar rows are left to claude.ai's own layout: only the current page gets a tint. */
+html[data-cwu] li[data-row]:has(> a[aria-current="page"]) { background-color: color-mix(in srgb, var(--cwu-accent) 18%, transparent); }
+
+/* Messages */
+html[data-cwu] :is([data-cds="UserMessage"] [class~="group/bubble"], [class~="group/bubble"]:has([data-testid="user-message"])) {
+  background-color: var(--cwu-raised) !important;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--cwu-accent) 18%, transparent), color-mix(in srgb, var(--cwu-companion) 14%, transparent));
+  border-radius: 18px 18px 6px 18px;
+}
+/* Over a wallpaper, replies get their own sheet so text never sits on moving shapes. */
+html[data-cwu-wall] :is([data-cds="AssistantMessage"], [data-testid="assistant-message"]:not([data-cds="AssistantMessage"] *)) {
+  background-color: color-mix(in srgb, var(--cwu-page) 88%, transparent);
+  border-radius: 18px;
+  box-shadow: 0 0 0 12px color-mix(in srgb, var(--cwu-page) 88%, transparent);
+}
+
+/* Composer */
+html[data-cwu] [data-cds-part="composer-card"] {
+  background-color: var(--cwu-raised) !important;
+  transition: box-shadow .3s ease;
+}
+html[data-cwu] [data-cds-part="composer-card"]:focus-within {
+  box-shadow: 0 0 0 1px var(--cwu-accent), 0 12px 40px -14px color-mix(in srgb, var(--cwu-companion) 75%, transparent) !important;
+}
+
+/* Cards, artifacts, code */
+html[data-cwu] [data-cds="Card"] { background-color: var(--cwu-raised); }
+html[data-cwu] [data-cds="Card"]:has([data-cds="CardLink"]):hover { box-shadow: 0 0 0 1px var(--cwu-accent); }
+
+/* Inside replies. Matched by tag, so they survive class renames. */
+html[data-cwu] :is([data-cds="AssistantMessage"], [data-testid="assistant-message"]) :is(pre) {
+  background-color: var(--cwu-side) !important;
+  border: 1px solid color-mix(in srgb, var(--cwu-accent) 24%, transparent);
+  border-radius: 12px;
+}
+html[data-cwu] [data-cds="AssistantMessage"] :not(pre) > code { background-color: color-mix(in srgb, var(--cwu-accent) 13%, transparent); border-radius: 5px; }
+html[data-cwu] [data-cds="AssistantMessage"] th { background-color: color-mix(in srgb, var(--cwu-accent) 12%, transparent); }
+html[data-cwu] [data-cds="AssistantMessage"] blockquote { border-color: var(--cwu-accent) !important; }
+html[data-cwu] [data-cds="AssistantMessage"] a { color: var(--cwu-accent); }
+html[data-cwu] [data-testid="file-thumbnail"] { border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--cwu-accent) 30%, transparent); }
+
+/* Buttons. Sidebar rows are excluded: they have their own layered layout. */
+html[data-cwu] [data-cds="Button"]:not(li[data-row] *) { border-radius: 10px; }
+html[data-cwu] [data-cds="Button"]:not(li[data-row] *):hover:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cwu-accent) 45%, transparent);
+}
+html[data-cwu] [data-cds="Button"]:focus-visible { outline: 2px solid var(--cwu-accent); outline-offset: 2px; }
+html[data-cwu] [data-testid="chat-input-send"]:not(:disabled) {
+  background-image: linear-gradient(135deg, var(--cwu-accent), color-mix(in srgb, var(--cwu-accent) 60%, var(--cwu-companion))) !important;
+  color: var(--cwu-on-accent) !important;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cwu-motion] [data-cds="Button"]:not(li[data-row] *) { transition: box-shadow .16s ease, background-color .16s ease, scale .12s ease; }
+  html[data-cwu-motion] [data-cds="Button"]:not(li[data-row] *):active:not(:disabled) { scale: .96; }
+}
+
+/* Panels, toasts, badges */
+html[data-cwu] [data-cds="Toast"] { background-color: var(--cwu-raised); border-radius: 14px; }
+html[data-cwu] [data-cds="Badge"] { border-radius: 99px; }
+html[data-cwu] [data-testid="artifact-tools-row"] { border-color: color-mix(in srgb, var(--cwu-accent) 25%, transparent) !important; }
+
+/* Menus fade in. Opacity only: the app positions them with transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cwu-motion] :is([role="menu"], [role="listbox"], [role="dialog"]) { animation: cwu-fade .16s ease backwards; }
+}
+@keyframes cwu-fade { from { opacity: 0; } }

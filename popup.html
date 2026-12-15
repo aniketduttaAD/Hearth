@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth</title>
+<style id="cwu-tokens"></style>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <section class="preview" aria-label="Theme preview">
+      <canvas id="preview" aria-hidden="true"></canvas>
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="icons/icon48.png" width="28" height="28" alt="">
+        </div>
+        <div class="brand-copy">
+          <h1>Hearth</h1>
+          <p>Warm themes for Claude</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled" aria-label="Enable Hearth on claude.ai">
+          <span></span>
+        </label>
+      </header>
+    </section>
+
+    <main class="panel">
+      <section class="block">
+        <div class="block-head">
+          <h2>Live wallpaper</h2>
+          <span class="hint" id="wallpaper-hint">Pointer-aware motion</span>
+        </div>
+        <fieldset id="wallpapers" class="chip-grid" aria-label="Live wallpaper"></fieldset>
+        <label class="slider" for="strength">
+          <span>Wallpaper strength</span>
+          <output id="strength-out" for="strength">70</output>
+        </label>
+        <input type="range" id="strength" min="10" max="100" step="5" aria-valuemin="10" aria-valuemax="100">
+        <div class="row actions">
+          <label class="button" for="photo">
+            Use my photo
+            <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <button type="button" class="button ghost" id="clear" hidden>Remove photo</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Theme</h2>
+          <span class="hint">20 palettes · light &amp; dark</span>
+        </div>
+        <fieldset id="themes" class="theme-grid" aria-label="Theme"></fieldset>
+      </section>
+
+      <section class="block">
+        <h2>Appearance</h2>
+        <fieldset class="segmented" aria-label="Appearance mode">
+          <legend class="sr-only">Appearance</legend>
+          <label><input type="radio" name="mode" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+          <label><input type="radio" name="mode" value="dark"><span>Dark</span></label>
+        </fieldset>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2 id="motion-label">Animations</h2>
+          <label class="switch compact">
+            <input type="checkbox" id="motion" aria-labelledby="motion-label">
+            <span></span>
+          </label>
+        </div>
+        <label class="slider" for="intensity">
+          <span>Motion intensity</span>
+          <output id="intensity-out" for="intensity">70</output>
+        </label>
+        <input type="range" id="intensity" min="20" max="100" step="5" aria-valuemin="20" aria-valuemax="100">
+      </section>
+
+      <section class="block">
+        <h2>Artifacts</h2>
+        <fieldset class="segmented" aria-label="Theme inside artifacts">
+          <legend class="sr-only">Theme inside artifacts</legend>
+          <label><input type="radio" name="artifacts" value="off"><span>Off</span></label>
+          <label><input type="radio" name="artifacts" value="gentle"><span>Gentle</span></label>
+          <label><input type="radio" name="artifacts" value="full"><span>Full</span></label>
+        </fieldset>
+        <p class="note">Full recolours neutral backgrounds. Choose Off to keep an artifact’s true colours.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>v<span id="version">5.1.0</span></span>
+      <nav aria-label="Legal">
+        <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <a href="terms.html" target="_blank" rel="noopener">Terms</a>
+        <a href="LICENSE" target="_blank" rel="noopener">MIT</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="themes.js"></script>
+  <script src="scenes.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

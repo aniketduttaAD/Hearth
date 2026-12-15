@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Hearth: warm themes for Claude",
+  "short_name": "Hearth",
+  "version": "5.1.0",
+  "description": "Warm themes for claude.ai — 20 palettes, live wallpapers, motion controls, and your own photo as a background.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hearth",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://*.claudeusercontent.com/*",
+    "https://*.claudemcpcontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "themes.js",
+        "scenes.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.claudeusercontent.com/*",
+        "https://*.claudemcpcontent.com/*"
+      ],
+      "js": [
+        "themes.js",
+        "scenes.js",
+        "artifact.js"
+      ],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
